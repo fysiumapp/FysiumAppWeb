@@ -178,6 +178,7 @@
                     <li><a href="privacy-policy.html">Política de Privacidad</a></li>
                     <li><a href="terms-of-service.html">Términos y Condiciones</a></li>
                     <li><a href="refund-policy.html">Política de Cancelación y Reembolso</a></li>
+                    <li><a href="cookies-policy.html">Política de Cookies</a></li>
                 </ul>
             </div>
 
@@ -222,6 +223,146 @@
             }
             // Si no es iOS (ej. PC o Android), navega normalmente a app/
         }
+    </script>
+
+    <!-- BANNER DE COOKIES -->
+    <div id="cookieBanner" class="cookie-banner" style="display: none;">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <p>
+                    <strong>🍪 Uso de Cookies:</strong> Utilizamos cookies técnicas y almacenamiento local para mantener tu sesión segura y ofrecerte la mejor experiencia. Puedes consultar los detalles en nuestra <a href="cookies-policy.html">Política de Cookies</a>.
+                </p>
+            </div>
+            <div class="cookie-actions">
+                <button id="btnRejectCookies" class="cookie-btn cookie-btn-secondary">Solo necesarias</button>
+                <button id="btnAcceptCookies" class="cookie-btn cookie-btn-primary">Aceptar todas</button>
+            </div>
+        </div>
+    </div>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 950px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid #E2E8F0;
+            padding: 1.25rem 1.5rem;
+            z-index: 99999;
+            animation: slideUpCookie 0.3s ease-out;
+        }
+
+        @keyframes slideUpCookie {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .cookie-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cookie-text {
+            flex: 1;
+            min-width: 280px;
+            font-size: 0.9rem;
+            color: #1E293B;
+            line-height: 1.5;
+        }
+
+        .cookie-text a {
+            color: #2D5D5D;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .cookie-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .cookie-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .cookie-btn-secondary {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: #64748B;
+        }
+
+        .cookie-btn-secondary:hover {
+            background: #F8FAFC;
+            color: #1E293B;
+            border-color: #94a3b8;
+        }
+
+        .cookie-btn-primary {
+            background: #2D5D5D;
+            color: #ffffff;
+            border: 1px solid #2D5D5D;
+        }
+
+        .cookie-btn-primary:hover {
+            background: #3E7C7C;
+            border-color: #3E7C7C;
+        }
+
+        @media (max-width: 600px) {
+            .cookie-banner {
+                bottom: 12px;
+                width: 94%;
+                padding: 1.1rem;
+            }
+
+            .cookie-actions {
+                width: 100%;
+            }
+
+            .cookie-btn {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const consent = localStorage.getItem('fysium_cookies_consent');
+            const banner = document.getElementById('cookieBanner');
+            // Si el usuario aún no ha aceptado o rechazado, mostramos el banner
+            if (!consent && banner) {
+                banner.style.display = 'block';
+            }
+            document.getElementById('btnAcceptCookies')?.addEventListener('click', function () {
+                localStorage.setItem('fysium_cookies_consent', 'accepted');
+                banner.style.display = 'none';
+            });
+            document.getElementById('btnRejectCookies')?.addEventListener('click', function () {
+                localStorage.setItem('fysium_cookies_consent', 'rejected');
+                banner.style.display = 'none';
+            });
+        });
     </script>
 
 </body>
