@@ -138,12 +138,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectRutina.innerHTML = selectSession.innerHTML;
             }
         }
+        // Inicializar Desde Fecha y Hasta Fecha con el día de hoy
+        const hoy = formatearFecha(new Date());
+        const startInput = document.getElementById('rutinaStartDate');
+        const endInput = document.getElementById('rutinaEndDate');
+        if (startInput) {
+            startInput.min = hoy;
+            startInput.value = hoy;
+        }
+        if (endInput) {
+            endInput.min = hoy;
+            endInput.value = hoy;
+        }
         // Si no hay filas, inicializar con la primera (09:00 a 10:00)
         const container = document.getElementById('rutinaFranjasContainer');
         if (container && container.children.length === 0) {
             agregarFranjaRutinaWeb('09:00', '10:00', '');
         }
         modal.classList.add('active');
+    });
+
+    // Sincronizar Hasta Fecha automáticamente al cambiar Desde Fecha
+    addSafeEventListener('rutinaStartDate', 'change', (e) => {
+        const nuevaInicio = e.target.value;
+        const endInput = document.getElementById('rutinaEndDate');
+        if (nuevaInicio && endInput) {
+            endInput.min = nuevaInicio;
+            endInput.value = nuevaInicio;
+        }
     });
     addSafeEventListener('cancelGenerarRutinaBtn', 'click', () => {
         const modal = document.getElementById('generarRutinaModal');
